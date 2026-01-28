@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Greeting Widget</title>
+<style>
+    /* Basic page reset to match Notion dark mode aesthetic */
+    body {
+        margin: 0;
+        padding: 0;
+        /* Standard Notion dark mode background */
+        background-color: #191919; 
+        display: flex;
+        align-items: center;
+        height: 100vh;
+        /* System fonts to blend seamlessly with Notion */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    }
+
+    /* The main container for the widget elements */
+    .widget-container {
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.9); /* Soft white text */
+        font-size: 16px; 
+        padding-left: 2px;
+    }
+
+    /* The thick vertical bar on the left */
+    .vertical-bar {
+        height: 24px; 
+        width: 3px;   
+        background-color: white;
+        margin-right: 12px; 
+        border-radius: 2px; 
+    }
+
+    /* Styling for "☀️ Good evening, Ryan" */
+    .greeting-bold {
+        font-weight: 700; /* Bold text */
+    }
+
+    /* Styling for the date */
+    .date-italic {
+        font-style: italic;
+        margin-left: 5px; 
+    }
+    
+    .separator {
+         margin-left: 5px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="widget-container">
+        <div class="vertical-bar"></div>
+        
+        <div id="text-content">
+            <span id="greeting" class="greeting-bold">Loading...</span>
+            <span class="separator">—</span>
+            <span id="date" class="date-italic"></span>
+        </div>
+    </div>
+
+<script>
+    function updateWidget() {
+        const name = "Ryan";
+        // Time zone set to Illinois (Central)
+        const timeZone = "America/Chicago"; 
+        const now = new Date();
+
+        // 1. Get the current hour in Illinois
+        const hourFormatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: timeZone,
+            hour: 'numeric',
+            hour12: false
+        });
+        
+        const currentHour = parseInt(hourFormatter.format(now));
+        let greetingText;
+        let emoji;
+
+        // Logic for greeting times + Emojis
+        if (currentHour >= 5 && currentHour < 12) {
+            greetingText = "Good morning";
+            emoji = "☀️";
+        } else if (currentHour >= 12 && currentHour < 17) {
+            greetingText = "Good afternoon";
+            emoji = "☀️";
+        } else if (currentHour >= 17 && currentHour < 22) {
+            greetingText = "Good evening";
+            emoji = "✨";
+        } else {
+            // Late night (10PM - 5AM)
+            greetingText = "Good night";
+            emoji = "😴";
+        }
+
+        // 2. Format the Date (e.g., Monday, January 26, 2026)
+        const dateFormatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: timeZone,
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        });
+        const dateText = dateFormatter.format(now);
+
+        // 3. Update HTML
+        document.getElementById('greeting').textContent = `${emoji} ${greetingText}, ${name}`;
+        document.getElementById('date').textContent = dateText;
+    }
+
+    updateWidget();
+    setInterval(updateWidget, 60000);
+</script>
+
+</body>
+</html>
